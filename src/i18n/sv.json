@@ -137,7 +137,6 @@
   "The portal file picker failed: %1": "Filväljaren misslyckades: %1",
   "The search could not start: %1": "Sökningen kunde inte starta: %1",
   "The XDG desktop portal file chooser is not available.": "XDG-portalens filväljare är inte tillgänglig.",
-  "There's no magnet link on the clipboard.": "Det finns ingen magnetlänk i urklipp.",
   "This help": "Den här hjälpen",
   "Too many searches are running; wait a moment.": "För många sökningar pågår; vänta en stund.",
   "Torrent files": "Torrentfiler",
@@ -153,7 +152,16 @@
   "Will install": "Installeras",
   "Engine": "Motor",
   "Restart the engine": "Starta om motorn",
-  "Stop the engine": "Stoppa motorn",
   "systemctl could not control the engine.": "systemctl kunde inte styra motorn.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Starta om den om den slutar svara eller efter ett fel. Att stoppa den pausar alla torrenter och frigör minnet; den startar igen vid nästa inloggning."
+  "Paste link": "Klistra in länk",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Lägg till magneten, .torrent-länken eller .torrent-filen i urklipp (Ctrl+V)",
+  "Open file": "Öppna fil",
+  "Add .torrent files (A)": "Lägg till .torrent-filer (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Stoppa allt och stäng: frigör minnet; startar igen vid nästa inloggning",
+  "Settings (,)": "Inställningar (,)",
+  "Stop everything and close": "Stoppa allt och stäng",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Starta om den om den slutar svara eller efter ett fel. Att stoppa allt pausar torrenterna, stänger Torrente och frigör minnet; den startar igen vid nästa inloggning.",
+  "systemctl could not restart the engine": "systemctl kunde inte starta om motorn",
+  "systemctl could not stop the engine": "systemctl kunde inte stoppa motorn",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Kopiera först en magnet, en .torrent-länk eller en .torrent-fil."
 }

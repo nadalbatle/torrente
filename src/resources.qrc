@@ -8,6 +8,7 @@
         <file alias="DialogPanel.qml">DialogPanel.qml</file>
         <file alias="EngineNotice.qml">EngineNotice.qml</file>
         <file alias="EnginesPanel.qml">EnginesPanel.qml</file>
+        <file alias="HeaderButton.qml">HeaderButton.qml</file>
         <file alias="HelpPanel.qml">HelpPanel.qml</file>
         <file alias="ListPicker.qml">ListPicker.qml</file>
         <file alias="ResultRow.qml">ResultRow.qml</file>

@@ -10,6 +10,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLocalSocket>
 #include <QTextStream>
 #include <QThread>
 
@@ -180,11 +181,64 @@ int list(QbtClient &client, bool json) {
     }
     return 0;
 }
+
+int systemctl(const QStringList &arguments) {
+    QProcess process;
+    process.start(QStringLiteral("systemctl"), QStringList{QStringLiteral("--user")} + arguments);
+    if (!process.waitForFinished(60000) || process.exitStatus() != QProcess::NormalExit)
+        return -1;
+    return process.exitCode();
 }
+
+// A unit that crashed several times in a row is left failed by systemd and
+// refuses to start until reset.
+void resetFailed() { systemctl({QStringLiteral("reset-failed"), QStringLiteral("torrente-engine.service"),
+                                QStringLiteral("torrente-daemon.service")}); }
+
+int restart() {
+    resetFailed();
+    if (systemctl({QStringLiteral("restart"), QStringLiteral("torrente-engine.service")}) != 0)
+        return fail(QCoreApplication::translate("Cli", "systemctl could not restart the engine"));
+    return 0;
+}
+
+QString socketName() {
+    const QString runtime = qEnvironmentVariable("XDG_RUNTIME_DIR");
+    if (!runtime.isEmpty() && QFileInfo(runtime).isDir())
+        return runtime + QStringLiteral("/torrente.sock");
+    return QStringLiteral("torrente-") + qEnvironmentVariable("USER");
+}
+
+int stop() {
+    // Only stopped, not disabled: the engine starts again at the next login.
+    // The daemon is PartOf the engine, so it stops too.
+    const int code = systemctl({QStringLiteral("stop"), QStringLiteral("torrente-engine.service"),
+                                QStringLiteral("torrente-daemon.service")});
+    // An engine started by hand, or qBittorrent's own window, would keep
+    // holding the same torrents and memory.
+    QProcess::execute(QStringLiteral("pkill"), {QStringLiteral("-x"), QStringLiteral("qbittorrent-nox")});
+    QProcess::execute(QStringLiteral("pkill"), {QStringLiteral("-x"), QStringLiteral("qbittorrent")});
+    QLocalSocket socket;
+    socket.connectToServer(socketName());
+    if (socket.waitForConnected(300)) {
+        socket.write(quitRequest().toUtf8());
+        socket.flush();
+        socket.waitForBytesWritten(1000);
+        socket.disconnectFromServer();
+    }
+    if (code != 0)
+        return fail(QCoreApplication::translate("Cli", "systemctl could not stop the engine"));
+    return 0;
+}
+}
+
+QString quitRequest() { return QStringLiteral("\x01torrente:quit"); }
+
 
 bool isCommand(const QStringList &arguments) {
     const QString first = arguments.value(1);
-    return first == QLatin1String("add") || first == QLatin1String("list") || first == QLatin1String("plugin") || first == QLatin1String("--help")
+    return first == QLatin1String("add") || first == QLatin1String("list") || first == QLatin1String("plugin")
+        || first == QLatin1String("restart") || first == QLatin1String("stop") || first == QLatin1String("--help")
         || first == QLatin1String("-h") || first == QLatin1String("help");
 }
 
@@ -203,10 +257,17 @@ int run(const QStringList &arguments) {
     }
     if (command == QLatin1String("list"))
         return list(client, arguments.contains(QStringLiteral("--json")));
+    if (command == QLatin1String("restart"))
+        return restart();
+    if (command == QLatin1String("stop"))
+        return stop();
     QTextStream(stdout) << "torrente                          open the window\n"
                            "torrente <magnet|url|file>...    open the window and add them\n"
                            "torrente add <magnet|url|file>... add without a window\n"
                            "torrente list [--json]            list torrents\n"
+                           "torrente restart                  restart the engine (after an error or when it hangs)\n"
+                           "torrente stop                     stop everything and close the window to free memory\n"
+                           "                                  (it starts again at the next login)\n"
                            "torrente plugin install|remove    put Torrente on the Omarchy bar, or take it off\n"
                            "torrente daemon                   file, tag and announce downloads without a window\n"
                            "                                  (run by torrente-daemon.service)\n";

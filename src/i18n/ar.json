@@ -145,7 +145,6 @@
   "The portal file picker failed: %1": "فشل منتقي الملفات: %1",
   "The search could not start: %1": "تعذّر بدء البحث: %1",
   "The XDG desktop portal file chooser is not available.": "منتقي الملفات في بوابة سطح المكتب XDG غير متاح.",
-  "There's no magnet link on the clipboard.": "لا يوجد رابط مغناطيس في الحافظة.",
   "This help": "هذه المساعدة",
   "Too many searches are running; wait a moment.": "عمليات بحث كثيرة جارية؛ انتظر قليلًا.",
   "Torrent files": "ملفات تورنت",
@@ -161,7 +160,16 @@
   "Will install": "سيُثبَّت",
   "Engine": "المحرك",
   "Restart the engine": "إعادة تشغيل المحرك",
-  "Stop the engine": "إيقاف المحرك",
   "systemctl could not control the engine.": "تعذّر على systemctl التحكم في المحرك.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "أعد تشغيله إذا توقف عن الاستجابة أو بعد خطأ. إيقافه يوقف كل التورنتات مؤقتًا ويحرّر ذاكرته، ويعود للعمل عند تسجيل الدخول التالي."
+  "Paste link": "لصق رابط",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "إضافة رابط magnet أو رابط ‎.torrent أو ملف ‎.torrent من الحافظة (Ctrl+V)",
+  "Open file": "فتح ملف",
+  "Add .torrent files (A)": "إضافة ملفات ‎.torrent ‏(A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "إيقاف الكل والإغلاق: يحرّر الذاكرة، ويعود للعمل عند تسجيل الدخول التالي",
+  "Settings (,)": "الإعدادات (,)",
+  "Stop everything and close": "إيقاف الكل والإغلاق",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "أعد تشغيله إذا توقف عن الاستجابة أو بعد خطأ. إيقاف الكل يوقف التورنتات مؤقتًا ويغلق Torrente ويحرّر ذاكرته، ويعود للعمل عند تسجيل الدخول التالي.",
+  "systemctl could not restart the engine": "تعذّر على systemctl إعادة تشغيل المحرك",
+  "systemctl could not stop the engine": "تعذّر على systemctl إيقاف المحرك",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "انسخ أولًا رابط magnet أو رابط ‎.torrent أو ملف ‎.torrent."
 }

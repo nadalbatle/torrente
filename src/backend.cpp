@@ -1,9 +1,9 @@
 #include "backend.h"
 
-
 #include <QClipboard>
 #include <QDateTime>
 #include <QDesktopServices>
+#include <QMimeData>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -83,9 +83,13 @@ Backend::Backend(QbtClient *client, FilePicker *picker, QSettings *settings, QOb
             const QString detail = QString::fromUtf8(m_engineControl.readAllStandardError()).trimmed();
             emit notify(detail.isEmpty() ? tr("systemctl could not control the engine.") : detail, true);
         }
+        const bool stopped = m_engineVerb == QLatin1String("stop") && code == 0 && status == QProcess::NormalExit;
         m_engineVerb.clear();
         emit engineChanged();
-        sync();
+        if (stopped)
+            emit engineStopped();
+        else
+            sync();
     });
     connect(&m_engineControl, &QProcess::errorOccurred, this, [this](QProcess::ProcessError) {
         m_engineVerb.clear();
@@ -195,10 +199,14 @@ void Backend::runEngineCommand(const QString &verb) {
     // A unit that crashed several times in a row is left failed and refuses to
     // start until reset; clear that first so restart always works.
     QProcess::execute(QStringLiteral("systemctl"),
-                      {QStringLiteral("--user"), QStringLiteral("reset-failed"), QStringLiteral("torrente-engine.service")});
-    // Only stop, not disable: the engine still starts at the next login.
-    m_engineControl.start(QStringLiteral("systemctl"),
-                          {QStringLiteral("--user"), verb, QStringLiteral("torrente-engine.service")});
+                      {QStringLiteral("--user"), QStringLiteral("reset-failed"), QStringLiteral("torrente-engine.service"),
+                       QStringLiteral("torrente-daemon.service")});
+    // Only stop, not disable: the engine still starts at the next login. The
+    // daemon is PartOf the engine, so it restarts or stops along with it.
+    QStringList arguments{QStringLiteral("--user"), verb, QStringLiteral("torrente-engine.service")};
+    if (verb == QLatin1String("stop"))
+        arguments.append(QStringLiteral("torrente-daemon.service"));
+    m_engineControl.start(QStringLiteral("systemctl"), arguments);
     emit engineChanged();
 }
 
@@ -600,6 +608,19 @@ void Backend::addTorrentData(const QList<QPair<QString, QByteArray>> &torrents) 
 }
 
 bool Backend::pasteFromClipboard() {
+    // A .torrent copied in the file manager arrives as file URLs.
+    const QMimeData *mime = QGuiApplication::clipboard()->mimeData();
+    if (mime && mime->hasUrls()) {
+        QStringList files;
+        for (const QUrl &url : mime->urls()) {
+            if (url.isLocalFile() && url.toLocalFile().endsWith(QLatin1String(".torrent"), Qt::CaseInsensitive))
+                files.append(url.toString());
+        }
+        if (!files.isEmpty()) {
+            addSources(files);
+            return true;
+        }
+    }
     const QString text = QGuiApplication::clipboard()->text().trimmed();
     static const QRegularExpression magnet(QStringLiteral(R"(magnet:\?[^\s"'<>]+)"),
                                            QRegularExpression::CaseInsensitiveOption);
@@ -607,7 +628,10 @@ bool Backend::pasteFromClipboard() {
     auto it = magnet.globalMatch(text);
     while (it.hasNext())
         found.append(it.next().captured(0));
-    if (found.isEmpty() && (text.startsWith("http", Qt::CaseInsensitive) && !text.contains(QRegularExpression("\\s"))))
+    if (found.isEmpty() && !text.contains(QRegularExpression("\\s"))
+        && (text.startsWith("http", Qt::CaseInsensitive) || text.startsWith("bc://bt/", Qt::CaseInsensitive)
+            || text.startsWith("file:", Qt::CaseInsensitive)
+            || (text.startsWith('/') && text.endsWith(QLatin1String(".torrent"), Qt::CaseInsensitive))))
         found.append(text);
     if (found.isEmpty())
         return false;

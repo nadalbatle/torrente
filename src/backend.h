@@ -104,6 +104,8 @@ public:
 
 signals:
     void engineChanged();
+    // The engine was stopped from the window: the window closes as well.
+    void engineStopped();
     void statsChanged();
     void categoriesChanged();
     void searchChanged();

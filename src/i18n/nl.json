@@ -137,7 +137,6 @@
   "The portal file picker failed: %1": "De bestandskiezer is mislukt: %1",
   "The search could not start: %1": "Zoeken kon niet starten: %1",
   "The XDG desktop portal file chooser is not available.": "De bestandskiezer van het XDG-desktopportaal is niet beschikbaar.",
-  "There's no magnet link on the clipboard.": "Er staat geen magnetlink op het klembord.",
   "This help": "Deze hulp",
   "Too many searches are running; wait a moment.": "Er lopen te veel zoekopdrachten; wacht even.",
   "Torrent files": "Torrentbestanden",
@@ -153,7 +152,16 @@
   "Will install": "Wordt geïnstalleerd",
   "Engine": "Engine",
   "Restart the engine": "Engine herstarten",
-  "Stop the engine": "Engine stoppen",
   "systemctl could not control the engine.": "systemctl kon de engine niet besturen.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Herstart hem als hij niet meer reageert of na een fout. Stoppen pauzeert alle torrents en geeft zijn geheugen vrij; bij de volgende aanmelding start hij weer."
+  "Paste link": "Link plakken",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Magnet, .torrent-link of .torrent-bestand van het klembord toevoegen (Ctrl+V)",
+  "Open file": "Bestand openen",
+  "Add .torrent files (A)": ".torrent-bestanden toevoegen (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Alles stoppen en sluiten: geeft geheugen vrij; start weer bij de volgende aanmelding",
+  "Settings (,)": "Instellingen (,)",
+  "Stop everything and close": "Alles stoppen en sluiten",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Herstart hem als hij niet meer reageert of na een fout. Alles stoppen pauzeert de torrents, sluit Torrente en geeft het geheugen vrij; bij de volgende aanmelding start hij weer.",
+  "systemctl could not restart the engine": "systemctl kon de engine niet herstarten",
+  "systemctl could not stop the engine": "systemctl kon de engine niet stoppen",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Kopieer eerst een magnet, een .torrent-link of een .torrent-bestand."
 }

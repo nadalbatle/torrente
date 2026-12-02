@@ -135,7 +135,6 @@
   "The portal file picker failed: %1": "파일 선택기에 실패했습니다: %1",
   "The search could not start: %1": "검색을 시작하지 못했습니다: %1",
   "The XDG desktop portal file chooser is not available.": "XDG 데스크톱 포털 파일 선택기를 쓸 수 없습니다.",
-  "There's no magnet link on the clipboard.": "클립보드에 마그넷 링크가 없습니다.",
   "This help": "이 도움말",
   "Too many searches are running; wait a moment.": "검색이 너무 많이 진행 중입니다. 잠시 기다리세요.",
   "Torrent files": "토렌트 파일",
@@ -151,7 +150,16 @@
   "Will install": "설치 예정",
   "Engine": "엔진",
   "Restart the engine": "엔진 다시 시작",
-  "Stop the engine": "엔진 중지",
   "systemctl could not control the engine.": "systemctl이 엔진을 제어하지 못했습니다.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "응답하지 않거나 오류가 난 뒤에는 다시 시작하세요. 중지하면 모든 토렌트가 일시 중지되고 메모리가 해제되며, 다음 로그인 때 다시 시작됩니다."
+  "Paste link": "링크 붙여넣기",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "클립보드의 마그넷, .torrent 링크 또는 .torrent 파일 추가 (Ctrl+V)",
+  "Open file": "파일 열기",
+  "Add .torrent files (A)": ".torrent 파일 추가 (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "모두 중지하고 닫기: 메모리를 해제하며 다음 로그인 때 다시 시작",
+  "Settings (,)": "설정 (,)",
+  "Stop everything and close": "모두 중지하고 닫기",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "응답하지 않거나 오류가 난 뒤에는 다시 시작하세요. 모두 중지하면 토렌트가 일시 중지되고 Torrente가 닫히며 메모리가 해제되고, 다음 로그인 때 다시 시작됩니다.",
+  "systemctl could not restart the engine": "systemctl이 엔진을 다시 시작하지 못했습니다",
+  "systemctl could not stop the engine": "systemctl이 엔진을 중지하지 못했습니다",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "먼저 마그넷, .torrent 링크 또는 .torrent 파일을 복사하세요."
 }
