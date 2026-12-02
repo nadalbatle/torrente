@@ -152,5 +152,10 @@
   "Unsorted": "Sense endreçar",
   "Waiting": "En espera",
   "Waiting for peers": "Esperant parells",
-  "Will install": "S'instal·larà"
+  "Will install": "S'instal·larà",
+  "Engine": "Motor",
+  "Restart the engine": "Reinicia el motor",
+  "Stop the engine": "Atura el motor",
+  "systemctl could not control the engine.": "systemctl no ha pogut controlar el motor.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Reinicia’l si deixa de respondre o després d’un error. En aturar-lo es posen en pausa tots els torrents i s’allibera la memòria; torna a arrencar en iniciar la sessió."
 }

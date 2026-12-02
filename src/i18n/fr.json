@@ -152,5 +152,10 @@
   "Unsorted": "Non rangés",
   "Waiting": "En attente",
   "Waiting for peers": "En attente de pairs",
-  "Will install": "Sera installé"
+  "Will install": "Sera installé",
+  "Engine": "Moteur",
+  "Restart the engine": "Redémarrer le moteur",
+  "Stop the engine": "Arrêter le moteur",
+  "systemctl could not control the engine.": "systemctl n’a pas pu contrôler le moteur.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Redémarrez-le s’il ne répond plus ou après une erreur. L’arrêter met tous les torrents en pause et libère sa mémoire ; il redémarre à la prochaine connexion."
 }

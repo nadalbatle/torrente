@@ -154,5 +154,10 @@
   "Unsorted": "Не разложены",
   "Waiting": "Ожидают",
   "Waiting for peers": "Ожидание пиров",
-  "Will install": "Будет установлен"
+  "Will install": "Будет установлен",
+  "Engine": "Движок",
+  "Restart the engine": "Перезапустить движок",
+  "Stop the engine": "Остановить движок",
+  "systemctl could not control the engine.": "systemctl не смог управлять движком.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Перезапустите его, если он перестал отвечать или после ошибки. Остановка ставит все торренты на паузу и освобождает память; при следующем входе он запустится снова."
 }

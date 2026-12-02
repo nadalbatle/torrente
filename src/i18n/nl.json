@@ -150,5 +150,10 @@
   "Unsorted": "Niet geordend",
   "Waiting": "Wachten",
   "Waiting for peers": "Wachten op peers",
-  "Will install": "Wordt geïnstalleerd"
+  "Will install": "Wordt geïnstalleerd",
+  "Engine": "Engine",
+  "Restart the engine": "Engine herstarten",
+  "Stop the engine": "Engine stoppen",
+  "systemctl could not control the engine.": "systemctl kon de engine niet besturen.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Herstart hem als hij niet meer reageert of na een fout. Stoppen pauzeert alle torrents en geeft zijn geheugen vrij; bij de volgende aanmelding start hij weer."
 }

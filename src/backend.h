@@ -26,6 +26,7 @@ class Backend : public QObject {
     Q_PROPERTY(QString engineState READ engineState NOTIFY engineChanged)
     Q_PROPERTY(QString engineError READ engineError NOTIFY engineChanged)
     Q_PROPERTY(bool startingEngine READ startingEngine NOTIFY engineChanged)
+    Q_PROPERTY(bool controllingEngine READ controllingEngine NOTIFY engineChanged)
     Q_PROPERTY(double downloadSpeed READ downloadSpeed NOTIFY statsChanged)
     Q_PROPERTY(double uploadSpeed READ uploadSpeed NOTIFY statsChanged)
     Q_PROPERTY(double freeSpace READ freeSpace NOTIFY statsChanged)
@@ -47,6 +48,7 @@ public:
     QString engineState() const { return m_engineState; }
     QString engineError() const { return m_engineError; }
     bool startingEngine() const { return m_engineStarter.state() != QProcess::NotRunning; }
+    bool controllingEngine() const { return m_engineControl.state() != QProcess::NotRunning; }
     double downloadSpeed() const { return m_serverState.value("dl_info_speed").toDouble(); }
     double uploadSpeed() const { return m_serverState.value("up_info_speed").toDouble(); }
     double freeSpace() const { return m_serverState.value("free_space_on_disk").toDouble(-1); }
@@ -87,6 +89,11 @@ public:
     Q_INVOKABLE void setPluginEnabled(const QString &name, bool enabled);
 
     Q_INVOKABLE void startEngine();
+    // Stops the engine for this session (it comes back at the next login), so
+    // its memory is free while nothing needs downloading.
+    Q_INVOKABLE void stopEngine();
+    // Restarts an engine that hangs or stopped after an error.
+    Q_INVOKABLE void restartEngine();
 
     // How often the engine is asked for changes while it answers. The window
     // wants every second; the background daemon is happy with less.
@@ -112,6 +119,7 @@ private:
     void setEngineState(const QString &state, const QString &error = {});
     void onReady();
     void hardenEngine();
+    void runEngineCommand(const QString &verb);
     void trackCompletion(const QJsonObject &data);
     void applyAutoSortPreferences();
     void ensureCategories();
@@ -148,6 +156,8 @@ private:
     QJsonObject m_serverState;
     QHash<QString, QJsonObject> m_categories;
     QProcess m_engineStarter;
+    QProcess m_engineControl;
+    QString m_engineVerb;
 
     TorrentModel m_torrents;
     // Torrents already sorted this session, or being sorted now.
