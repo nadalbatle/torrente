@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "torrente.panel",
   "name": "Torrente",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "author": "nadalbatle",
   "license": "MIT",
-  "description": "Torrente's downloads on the bar: speed while downloading, a panel to pause, resume, cancel and open them, and a quick way to add the magnet on the clipboard. Talks only to Torrente's engine on localhost.",
+  "description": "Torrente's downloads on the bar: speed while downloading, a panel to pause, resume, cancel and open them, a quick way to add the magnet, .torrent link or file on the clipboard, and a switch that turns all of Torrente off to free its memory. Talks only to Torrente's engine on localhost.",
   "kinds": [
     "bar-widget"
   ],
@@ -14,7 +14,7 @@
   },
   "barWidget": {
     "displayName": "Torrente",
-    "description": "Download speed, downloads under way and just finished, and paste a magnet",
+    "description": "Download speed, downloads under way and just finished, paste a link, and turn Torrente on or off",
     "category": "Status",
     "allowMultiple": false,
     "defaultSection": "right",

@@ -177,6 +177,31 @@ function magnetFrom(text) {
   return value
 }
 
+// What on the clipboard can be added, one entry per line: magnets, web links to
+// .torrent files, bc://bt links, and .torrent files (file:// URIs from a file
+// manager, or absolute paths). [] when nothing on it qualifies.
+var MAX_SOURCES = 20
+function sourcesFrom(text) {
+  var value = String(text == null ? "" : text)
+  if (value.length === 0 || value.length > MAX_MAGNET * MAX_SOURCES) return []
+  var lines = value.split(/\r?\n/)
+  var found = []
+  for (var i = 0; i < lines.length && found.length < MAX_SOURCES; i++) {
+    var line = lines[i].trim()
+    if (line.length === 0 || line.charAt(0) === "#" || line.length > MAX_MAGNET || /\s/.test(line)) continue
+    if (/[\u0000-\u001f\u007f]/.test(line)) continue
+    if (magnetFrom(line) !== "" || /^https?:\/\/[^\/]+/i.test(line) || /^bc:\/\/bt\//i.test(line)) {
+      found.push(line)
+    } else if (/^file:\/\/\/.+\.torrent$/i.test(line)) {
+      var path = decodeURIComponent(line.slice(7))
+      if (cleanPath(path) !== "") found.push(path)
+    } else if (/^\/.+\.torrent$/i.test(line) && cleanPath(line) !== "") {
+      found.push(line)
+    }
+  }
+  return found
+}
+
 function clampIndex(index, length) {
   if (length <= 0) return 0
   return Math.max(0, Math.min(length - 1, index))
@@ -195,6 +220,7 @@ if (typeof module !== "undefined") {
     size: size,
     eta: eta,
     magnetFrom: magnetFrom,
+    sourcesFrom: sourcesFrom,
     clampIndex: clampIndex
   }
 }

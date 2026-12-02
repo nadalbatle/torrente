@@ -81,7 +81,7 @@ int main(int argc, char *argv[]) {
     font.setFamily(QStringLiteral("monospace"));
     app.setFont(font);
     app.setApplicationName("torrente");
-    app.setApplicationVersion("0.4.0");
+    app.setApplicationVersion("0.5.0");
     app.setDesktopFileName("torrente");
     app.setWindowIcon(QIcon::fromTheme("torrente"));
 
@@ -105,6 +105,8 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("translator", &translator);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("backend", &backend);
+    // "Stop everything" ends with the window too, so Torrente leaves memory.
+    QObject::connect(&backend, &Backend::engineStopped, &app, &QCoreApplication::quit);
     engine.load(QUrl("qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;
@@ -116,11 +118,16 @@ int main(int argc, char *argv[]) {
     server.listen(serverName());
     QObject::connect(&server, &QLocalServer::newConnection, &server, [&] {
         QLocalSocket *socket = server.nextPendingConnection();
-        QObject::connect(socket, &QLocalSocket::disconnected, socket, [&backend, window, socket] {
+        QObject::connect(socket, &QLocalSocket::disconnected, socket, [&app, &backend, window, socket] {
             // A handful of links or paths; anything bigger isn't from Torrente.
             const QStringList received =
                 QString::fromUtf8(socket->readAll().left(1024 * 1024)).split('\n', Qt::SkipEmptyParts);
             socket->deleteLater();
+            // `torrente stop` closes the window too, so nothing of Torrente stays in memory.
+            if (received == QStringList{Cli::quitRequest()}) {
+                app.quit();
+                return;
+            }
             if (!received.isEmpty())
                 backend.addSources(received);
             if (window) {

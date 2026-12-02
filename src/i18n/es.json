@@ -152,7 +152,6 @@
   "The portal file picker failed: %1": "El selector de archivos falló: %1",
   "The search could not start: %1": "La búsqueda no pudo empezar: %1",
   "The XDG desktop portal file chooser is not available.": "El selector de archivos del portal XDG no está disponible.",
-  "There's no magnet link on the clipboard.": "No hay ningún enlace magnet en el portapapeles.",
   "This help": "Esta ayuda",
   "Too many searches are running; wait a moment.": "Hay demasiadas búsquedas en marcha; espera un momento.",
   "Torrent files": "Archivos torrent",
@@ -168,7 +167,16 @@
   "Will install": "Se instalará",
   "Engine": "Motor",
   "Restart the engine": "Reiniciar el motor",
-  "Stop the engine": "Detener el motor",
   "systemctl could not control the engine.": "systemctl no pudo controlar el motor.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Reinícialo si deja de responder o tras un error. Al detenerlo se pausan todos los torrents y se libera su memoria; vuelve a arrancar al iniciar sesión."
+  "Paste link": "Pegar enlace",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Añadir el magnet, enlace .torrent o archivo .torrent del portapapeles (Ctrl+V)",
+  "Open file": "Abrir archivo",
+  "Add .torrent files (A)": "Añadir archivos .torrent (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Detener todo y cerrar: libera la memoria; vuelve a arrancar al iniciar sesión",
+  "Settings (,)": "Ajustes (,)",
+  "Stop everything and close": "Detener todo y cerrar",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Reinícialo si deja de responder o tras un error. Al detener todo se pausan los torrents, se cierra Torrente y se libera su memoria; vuelve a arrancar al iniciar sesión.",
+  "systemctl could not restart the engine": "systemctl no pudo reiniciar el motor",
+  "systemctl could not stop the engine": "systemctl no pudo detener el motor",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Copia primero un magnet, un enlace .torrent o un archivo .torrent."
 }

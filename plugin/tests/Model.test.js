@@ -57,4 +57,12 @@ assert.strictEqual(Model.magnetFrom(magnet + " " + magnet), "", "one link only")
 assert.strictEqual(Model.magnetFrom("magnet:?dn=no-hash"), "")
 assert.strictEqual(Model.magnetFrom("magnet:?xt=urn:btih:" + "f".repeat(9000)), "", "bounded")
 
+assert.deepStrictEqual(Model.sourcesFrom(magnet + "\nhttps://example.com/x.torrent\n"), [magnet, "https://example.com/x.torrent"])
+assert.deepStrictEqual(Model.sourcesFrom("file:///home/me/My%20film.torrent\r\n"), ["/home/me/My film.torrent"], "file manager copy")
+assert.deepStrictEqual(Model.sourcesFrom("/home/me/a.torrent"), ["/home/me/a.torrent"])
+assert.deepStrictEqual(Model.sourcesFrom("bc://bt/abc"), ["bc://bt/abc"])
+assert.deepStrictEqual(Model.sourcesFrom("just some words"), [])
+assert.deepStrictEqual(Model.sourcesFrom("/etc/passwd"), [], "only .torrent files")
+assert.strictEqual(Model.sourcesFrom(Array(50).fill(magnet).join("\n")).length, 20, "bounded")
+
 console.log("Model.test.js: all passed")

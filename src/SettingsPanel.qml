@@ -132,7 +132,7 @@ Sheet {
             Label {
                 textFormat: Text.PlainText
                 Layout.fillWidth: true
-                text: qsTr("Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.")
+                text: qsTr("Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.")
                 color: theme.dim
                 font.pixelSize: 12
                 wrapMode: Text.WordWrap
@@ -150,7 +150,7 @@ Sheet {
                 }
                 DialogButton {
                     id: stopButton
-                    text: qsTr("Stop the engine")
+                    text: qsTr("Stop everything and close")
                     enabled: !backend.controllingEngine && !backend.startingEngine && backend.engineState === "ready"
                     onClicked: backend.stopEngine()
                     Keys.onUpPressed: tagsSwitch.forceActiveFocus()

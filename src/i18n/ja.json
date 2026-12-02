@@ -135,7 +135,6 @@
   "The portal file picker failed: %1": "ファイル選択に失敗しました: %1",
   "The search could not start: %1": "検索を開始できませんでした: %1",
   "The XDG desktop portal file chooser is not available.": "XDG デスクトップポータルのファイル選択が使えません。",
-  "There's no magnet link on the clipboard.": "クリップボードにマグネットリンクがありません。",
   "This help": "このヘルプ",
   "Too many searches are running; wait a moment.": "検索が多すぎます。少し待ってください。",
   "Torrent files": "トレントファイル",
@@ -151,7 +150,16 @@
   "Will install": "インストール予定",
   "Engine": "エンジン",
   "Restart the engine": "エンジンを再起動",
-  "Stop the engine": "エンジンを停止",
   "systemctl could not control the engine.": "systemctl でエンジンを操作できませんでした。",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "応答しなくなったときやエラーの後に再起動します。停止するとすべてのトレントが一時停止し、メモリが解放されます。次回ログイン時に再び起動します。"
+  "Paste link": "リンクを貼り付け",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "クリップボードの magnet、.torrent リンク、.torrent ファイルを追加 (Ctrl+V)",
+  "Open file": "ファイルを開く",
+  "Add .torrent files (A)": ".torrent ファイルを追加 (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "すべて停止して閉じる：メモリを解放し、次回ログイン時に再び起動",
+  "Settings (,)": "設定 (,)",
+  "Stop everything and close": "すべて停止して閉じる",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "応答しなくなったときやエラーの後に再起動します。すべて停止するとトレントが一時停止し、Torrente が閉じてメモリが解放されます。次回ログイン時に再び起動します。",
+  "systemctl could not restart the engine": "systemctl でエンジンを再起動できませんでした",
+  "systemctl could not stop the engine": "systemctl でエンジンを停止できませんでした",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "先に magnet、.torrent のリンク、または .torrent ファイルをコピーしてください。"
 }

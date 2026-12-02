@@ -137,7 +137,6 @@
   "The portal file picker failed: %1": "Die Dateiauswahl ist fehlgeschlagen: %1",
   "The search could not start: %1": "Die Suche konnte nicht starten: %1",
   "The XDG desktop portal file chooser is not available.": "Die Dateiauswahl des XDG-Desktop-Portals ist nicht verfügbar.",
-  "There's no magnet link on the clipboard.": "In der Zwischenablage ist kein Magnet-Link.",
   "This help": "Diese Hilfe",
   "Too many searches are running; wait a moment.": "Es laufen zu viele Suchen; warte einen Moment.",
   "Torrent files": "Torrent-Dateien",
@@ -153,7 +152,16 @@
   "Will install": "Wird installiert",
   "Engine": "Engine",
   "Restart the engine": "Engine neu starten",
-  "Stop the engine": "Engine anhalten",
   "systemctl could not control the engine.": "systemctl konnte die Engine nicht steuern.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Neu starten, wenn sie nicht mehr antwortet oder nach einem Fehler. Anhalten pausiert alle Torrents und gibt ihren Speicher frei; bei der nächsten Anmeldung startet sie wieder."
+  "Paste link": "Link einfügen",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Magnet, .torrent-Link oder .torrent-Datei aus der Zwischenablage hinzufügen (Strg+V)",
+  "Open file": "Datei öffnen",
+  "Add .torrent files (A)": ".torrent-Dateien hinzufügen (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Alles anhalten und schließen: gibt Speicher frei; startet bei der nächsten Anmeldung wieder",
+  "Settings (,)": "Einstellungen (,)",
+  "Stop everything and close": "Alles anhalten und schließen",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Neu starten, wenn sie nicht mehr antwortet oder nach einem Fehler. Alles anhalten pausiert die Torrents, schließt Torrente und gibt den Speicher frei; bei der nächsten Anmeldung startet es wieder.",
+  "systemctl could not restart the engine": "systemctl konnte die Engine nicht neu starten",
+  "systemctl could not stop the engine": "systemctl konnte die Engine nicht anhalten",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Kopiere zuerst einen Magnet, einen .torrent-Link oder eine .torrent-Datei."
 }

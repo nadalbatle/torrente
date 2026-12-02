@@ -141,7 +141,6 @@
   "The portal file picker failed: %1": "Ошибка окна выбора файлов: %1",
   "The search could not start: %1": "Не удалось начать поиск: %1",
   "The XDG desktop portal file chooser is not available.": "Окно выбора файлов портала XDG недоступно.",
-  "There's no magnet link on the clipboard.": "В буфере обмена нет magnet-ссылки.",
   "This help": "Эта справка",
   "Too many searches are running; wait a moment.": "Слишком много поисков сразу; подождите немного.",
   "Torrent files": "Торрент-файлы",
@@ -157,7 +156,16 @@
   "Will install": "Будет установлен",
   "Engine": "Движок",
   "Restart the engine": "Перезапустить движок",
-  "Stop the engine": "Остановить движок",
   "systemctl could not control the engine.": "systemctl не смог управлять движком.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Перезапустите его, если он перестал отвечать или после ошибки. Остановка ставит все торренты на паузу и освобождает память; при следующем входе он запустится снова."
+  "Paste link": "Вставить ссылку",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Добавить magnet, ссылку на .torrent или файл .torrent из буфера обмена (Ctrl+V)",
+  "Open file": "Открыть файл",
+  "Add .torrent files (A)": "Добавить файлы .torrent (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Остановить всё и закрыть: освобождает память; запустится при следующем входе",
+  "Settings (,)": "Настройки (,)",
+  "Stop everything and close": "Остановить всё и закрыть",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Перезапустите его, если он перестал отвечать или после ошибки. Остановка всего ставит торренты на паузу, закрывает Torrente и освобождает память; при следующем входе он запустится снова.",
+  "systemctl could not restart the engine": "systemctl не смог перезапустить движок",
+  "systemctl could not stop the engine": "systemctl не смог остановить движок",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Сначала скопируйте magnet, ссылку на .torrent или файл .torrent."
 }

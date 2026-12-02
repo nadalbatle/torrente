@@ -31,6 +31,10 @@ Panel {
   readonly property string openIcon: "󰏌"
   readonly property string engineIcon: "󰐥"
   readonly property string removeIcon: "󰆴"
+  readonly property string restartIcon: "󰑓"
+
+  // Set after a first click on "stop everything" while something downloads.
+  property bool confirmingStop: false
 
   // The row whose remove button was clicked once and waits for a second click.
   property string confirmingHash: ""
@@ -62,12 +66,12 @@ Panel {
 
   // Rows the keyboard cursor walks, top to bottom.
   readonly property var rows: {
-    var list = []
-    if (engine === "offline") list.push({ kind: "start" })
+    var list = [{ kind: "power" }]
     for (var i = 0; i < summary.active.length; i++) list.push({ kind: "active", torrent: summary.active[i] })
     for (var j = 0; j < summary.finished.length; j++) list.push({ kind: "finished", torrent: summary.finished[j] })
     if (engine === "ready") list.push({ kind: "paste" })
     list.push({ kind: "open" })
+    list.push({ kind: "restart" })
     return list
   }
 
@@ -188,23 +192,59 @@ Panel {
 
   function startEngine() {
     say(strings.t("notice.starting"), false)
-    Util.execArgv(["systemctl", "--user", "start", "torrente-engine.service"])
+    if (!controlProc.running) {
+      controlProc.verb = "restart"
+      controlProc.running = true
+    }
     engine = "connecting"
-    retryTimer.restart()
+  }
+
+  // `torrente restart` clears systemd's failed state and restarts the engine
+  // and the daemon; it also starts them when they were stopped.
+  function restartEverything() {
+    if (controlProc.running) return
+    say(strings.t("notice.restarting"), false)
+    controlProc.verb = "restart"
+    controlProc.running = true
+    engine = "connecting"
+  }
+
+  // The hero's switch, as in Superwhisper's panel: on runs the engine and the
+  // daemon; off stops them, closes Torrente's window and frees their memory.
+  readonly property bool powerOn: controlProc.running ? controlProc.verb !== "stop" : engine !== "offline"
+  function togglePower() {
+    if (powerOn) stopEverything()
+    else restartEverything()
+  }
+
+  // `torrente stop` stops the engine and the daemon and closes the window, so
+  // nothing of Torrente stays in memory. It asks twice while something downloads.
+  function stopEverything() {
+    if (controlProc.running) return
+    if (summary.downloading > 0 && !confirmingStop) {
+      confirmingStop = true
+      confirmTimer.restart()
+      say(strings.t("notice.confirmStop"), true)
+      return
+    }
+    confirmingStop = false
+    say(strings.t("notice.stopping"), false)
+    controlProc.verb = "stop"
+    controlProc.running = true
   }
 
   function pasteMagnet() {
     if (!pasteProc.running) pasteProc.running = true
   }
 
-  function addMagnet(text) {
-    var magnet = Model.magnetFrom(text)
-    if (magnet === "") return say(strings.t("notice.noMagnet"), true)
-    request("POST", "torrents/add", "urls=" + encodeURIComponent(magnet), function(status, body) {
-      if (status !== 200 || String(body).trim() === "Fails.") return say(strings.t("notice.engineRefused"), true)
-      say(strings.t("notice.added"), false)
-      sync()
-    })
+  // Magnets, web links and .torrent files all go through `torrente add`, which
+  // uploads files and hands links to the engine.
+  function addSources(text) {
+    var sources = Model.sourcesFrom(text)
+    if (sources.length === 0) return say(strings.t("notice.noMagnet"), true)
+    if (addProc.running) return
+    addProc.command = ["torrente", "add"].concat(sources)
+    addProc.running = true
   }
 
   function say(text, problem) {
@@ -220,6 +260,8 @@ Panel {
     else if (row.kind === "paste") pasteMagnet()
     else if (row.kind === "open") openTorrente()
     else if (row.kind === "start") startEngine()
+    else if (row.kind === "restart") restartEverything()
+    else if (row.kind === "power") togglePower()
   }
 
   // --- Words -------------------------------------------------------------------
@@ -296,6 +338,7 @@ Panel {
 
   onOpenedChanged: if (opened) {
     confirmingHash = ""
+    confirmingStop = false
     cursorActive = false
     cursorIndex = 0
     sync()
@@ -311,14 +354,37 @@ Panel {
   Process {
     id: pasteProc
     property string collected: ""
-    command: ["wl-paste", "--no-newline", "--type", "text/plain"]
+    // A file copied in a file manager is offered as text/uri-list; links as text.
+    command: ["sh", "-c", "wl-paste --no-newline --type text/uri-list 2>/dev/null || wl-paste --no-newline --type text/plain"]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: pasteProc.collected = String(text || "").slice(0, 16384)
     }
     onExited: function(code) {
-      root.addMagnet(code === 0 ? pasteProc.collected : "")
+      root.addSources(code === 0 ? pasteProc.collected : "")
       pasteProc.collected = ""
+    }
+  }
+
+  Process {
+    id: addProc
+    stderr: StdioCollector { id: addErr; waitForEnd: true }
+    onExited: function(code) {
+      if (code === 0) root.say(strings.t("notice.added"), false)
+      else root.say(strings.t("notice.engineRefused"), true)
+      root.sync()
+    }
+  }
+
+  Process {
+    id: controlProc
+    property string verb: "restart"
+    command: ["torrente", verb]
+    onExited: function(code) {
+      if (code !== 0) root.say(strings.t("notice.controlFailed"), true)
+      else if (verb === "stop") root.say(strings.t("notice.stopped"), false)
+      else root.say(strings.t("notice.restarted"), false)
+      retryTimer.restart()
     }
   }
 
@@ -340,7 +406,10 @@ Panel {
   Timer {
     id: confirmTimer
     interval: 4000
-    onTriggered: root.confirmingHash = ""
+    onTriggered: {
+      root.confirmingHash = ""
+      root.confirmingStop = false
+    }
   }
 
   Timer {
@@ -359,6 +428,8 @@ Panel {
     function toggle(): void { root.toggle() }
     function refresh(): void { root.broadcast("refresh") }
     function paste(): void { root.pasteMagnet() }
+    function restart(): void { root.restartEverything() }
+    function stop(): void { root.stopEverything() }
   }
 
   WidgetButton {
@@ -408,6 +479,8 @@ Panel {
       onTextKey: function(t) {
         if (t === "p" || t === "P" || t === "v" || t === "V") root.pasteMagnet()
         else if (t === "o" || t === "O") root.openTorrente()
+        else if (t === "r" || t === "R") root.restartEverything()
+        else if (t === "s" || t === "S") root.stopEverything()
       }
 
       Column {
@@ -423,6 +496,7 @@ Panel {
           detail: root.heroDetail
           foreground: root.foreground
           fontFamily: root.fontFamily
+          iconOpacity: root.powerOn ? 1.0 : 0.5
           iconComponent: Component {
             Text {
               textFormat: Text.PlainText
@@ -430,6 +504,23 @@ Panel {
               color: root.foreground
               font.family: root.fontFamily
               font.pixelSize: Style.font.display
+            }
+          }
+          trailingControl: Component {
+            ToggleSwitch {
+              id: powerSwitch
+              checked: root.powerOn
+              busy: controlProc.running
+              hasCursor: root.hasCursor("power")
+              foreground: root.foreground
+              onHovered: function(on) { if (on) root.setCursor("power") }
+              onToggled: root.togglePower()
+
+              PanelToolTip {
+                visible: powerSwitch.containsMouse
+                text: root.powerOn ? strings.t("power.off") : strings.t("power.on")
+                fontFamily: root.fontFamily
+              }
             }
           }
         }
@@ -528,13 +619,6 @@ Panel {
           spacing: Style.space(2)
 
           ActionRow {
-            visible: root.engine === "offline"
-            kind: "start"
-            icon: root.engineIcon
-            label: strings.t("action.startEngine")
-            shortcut: ""
-          }
-          ActionRow {
             visible: root.engine === "ready"
             kind: "paste"
             icon: root.pasteIcon
@@ -547,6 +631,13 @@ Panel {
             label: strings.t("action.openTorrente")
             shortcut: "O"
           }
+          ActionRow {
+            kind: "restart"
+            icon: root.restartIcon
+            label: strings.t("action.restart")
+            shortcut: "R"
+          }
+
         }
 
         Plain {

@@ -103,6 +103,11 @@ ApplicationWindow {
         pageStack.forceActiveFocus()
     }
 
+    function pasteLink() {
+        if (!backend.pasteFromClipboard())
+            win.toast(qsTr("Copy a magnet, a .torrent link or a .torrent file first."), true)
+    }
+
     function toast(message, problem) {
         toastLabel.text = message
         toastBox.problem = problem
@@ -140,7 +145,7 @@ ApplicationWindow {
     Shortcut { sequence: "/"; context: Qt.ApplicationShortcut; enabled: win.keysFree
         onActivated: win.page === 0 ? filterField.forceActiveFocus() : searchField.forceActiveFocus() }
     Shortcut { sequences: [StandardKey.Paste]; context: Qt.ApplicationShortcut; enabled: !win.overlayOpen && !win.typing
-        onActivated: if (!backend.pasteFromClipboard()) win.toast(qsTr("There's no magnet link on the clipboard."), true) }
+        onActivated: win.pasteLink() }
     Shortcut { sequences: ["A", "Ctrl+O"]; context: Qt.ApplicationShortcut; enabled: win.keysFree; onActivated: backend.openTorrentFiles() }
     Shortcut { sequences: ["Down", "J"]; context: Qt.ApplicationShortcut; enabled: win.keysFree; onActivated: win.move(1) }
     Shortcut { sequences: ["Up", "K"]; context: Qt.ApplicationShortcut; enabled: win.keysFree; onActivated: win.move(-1) }
@@ -271,9 +276,41 @@ ApplicationWindow {
                         color: theme.faint
                         font.pixelSize: 12
                     }
+                    HeaderButton {
+                        Layout.leftMargin: 18
+                        visible: win.engineReady
+                        icon: "󰆒"
+                        text: qsTr("Paste link")
+                        tip: qsTr("Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)")
+                        onClicked: win.pasteLink()
+                    }
+                    HeaderButton {
+                        visible: win.engineReady
+                        icon: "󰈔"
+                        text: qsTr("Open file")
+                        tip: qsTr("Add .torrent files (A)")
+                        onClicked: backend.openTorrentFiles()
+                    }
+                    HeaderButton {
+                        icon: "󰑓"
+                        tip: qsTr("Restart the engine")
+                        active: !backend.controllingEngine && !backend.startingEngine
+                        onClicked: backend.restartEngine()
+                    }
+                    HeaderButton {
+                        icon: "󰐥"
+                        tip: qsTr("Stop everything and close: frees the memory; it starts again at your next login")
+                        active: !backend.controllingEngine && !backend.startingEngine
+                        onClicked: backend.stopEngine()
+                    }
+                    HeaderButton {
+                        icon: "󰒓"
+                        tip: qsTr("Settings (,)")
+                        onClicked: settings.open()
+                    }
                     Label {
                         textFormat: Text.PlainText
-                        Layout.leftMargin: 18
+                        Layout.leftMargin: 10
                         text: qsTr("? shortcuts")
                         color: theme.faint
                         font.pixelSize: 12

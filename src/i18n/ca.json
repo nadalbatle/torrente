@@ -139,7 +139,6 @@
   "The portal file picker failed: %1": "El selector de fitxers ha fallat: %1",
   "The search could not start: %1": "La cerca no ha pogut començar: %1",
   "The XDG desktop portal file chooser is not available.": "El selector de fitxers del portal XDG no està disponible.",
-  "There's no magnet link on the clipboard.": "No hi ha cap enllaç magnet al porta-retalls.",
   "This help": "Aquesta ajuda",
   "Too many searches are running; wait a moment.": "Hi ha massa cerques en marxa; espera un moment.",
   "Torrent files": "Fitxers torrent",
@@ -155,7 +154,16 @@
   "Will install": "S'instal·larà",
   "Engine": "Motor",
   "Restart the engine": "Reinicia el motor",
-  "Stop the engine": "Atura el motor",
   "systemctl could not control the engine.": "systemctl no ha pogut controlar el motor.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Reinicia’l si deixa de respondre o després d’un error. En aturar-lo es posen en pausa tots els torrents i s’allibera la memòria; torna a arrencar en iniciar la sessió."
+  "Paste link": "Enganxa l'enllaç",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Afegeix el magnet, l'enllaç .torrent o el fitxer .torrent del porta-retalls (Ctrl+V)",
+  "Open file": "Obre un fitxer",
+  "Add .torrent files (A)": "Afegeix fitxers .torrent (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Atura-ho tot i tanca: allibera la memòria; torna a arrencar en iniciar la sessió",
+  "Settings (,)": "Configuració (,)",
+  "Stop everything and close": "Atura-ho tot i tanca",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Reinicia'l si deixa de respondre o després d'un error. En aturar-ho tot es pausen els torrents, es tanca Torrente i s'allibera la memòria; torna a arrencar en iniciar la sessió.",
+  "systemctl could not restart the engine": "systemctl no ha pogut reiniciar el motor",
+  "systemctl could not stop the engine": "systemctl no ha pogut aturar el motor",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Copia primer un magnet, un enllaç .torrent o un fitxer .torrent."
 }

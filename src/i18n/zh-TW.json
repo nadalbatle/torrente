@@ -135,7 +135,6 @@
   "The portal file picker failed: %1": "檔案選擇器發生錯誤：%1",
   "The search could not start: %1": "無法開始搜尋：%1",
   "The XDG desktop portal file chooser is not available.": "XDG 桌面入口的檔案選擇器無法使用。",
-  "There's no magnet link on the clipboard.": "剪貼簿中沒有磁力連結。",
   "This help": "本說明",
   "Too many searches are running; wait a moment.": "進行中的搜尋太多，請稍候。",
   "Torrent files": "種子檔案",
@@ -151,7 +150,16 @@
   "Will install": "將安裝",
   "Engine": "引擎",
   "Restart the engine": "重新啟動引擎",
-  "Stop the engine": "停止引擎",
   "systemctl could not control the engine.": "systemctl 無法控制引擎。",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "引擎沒有回應或出錯後可重新啟動。停止會暫停所有種子並釋放記憶體，下次登入時會重新啟動。"
+  "Paste link": "貼上連結",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "新增剪貼簿中的磁力連結、.torrent 連結或 .torrent 檔案 (Ctrl+V)",
+  "Open file": "開啟檔案",
+  "Add .torrent files (A)": "新增 .torrent 檔案 (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "全部停止並關閉：釋放記憶體，下次登入時重新啟動",
+  "Settings (,)": "設定 (,)",
+  "Stop everything and close": "全部停止並關閉",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "引擎沒有回應或出錯後可重新啟動。全部停止會暫停種子、關閉 Torrente 並釋放記憶體，下次登入時會重新啟動。",
+  "systemctl could not restart the engine": "systemctl 無法重新啟動引擎",
+  "systemctl could not stop the engine": "systemctl 無法停止引擎",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "請先複製磁力連結、.torrent 連結或 .torrent 檔案。"
 }

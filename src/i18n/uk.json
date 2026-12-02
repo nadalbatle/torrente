@@ -141,7 +141,6 @@
   "The portal file picker failed: %1": "Помилка вікна вибору файлів: %1",
   "The search could not start: %1": "Не вдалося почати пошук: %1",
   "The XDG desktop portal file chooser is not available.": "Вікно вибору файлів порталу XDG недоступне.",
-  "There's no magnet link on the clipboard.": "У буфері обміну немає magnet-посилання.",
   "This help": "Ця довідка",
   "Too many searches are running; wait a moment.": "Забагато пошуків одночасно; зачекайте трохи.",
   "Torrent files": "Торент-файли",
@@ -157,7 +156,16 @@
   "Will install": "Буде встановлено",
   "Engine": "Рушій",
   "Restart the engine": "Перезапустити рушій",
-  "Stop the engine": "Зупинити рушій",
   "systemctl could not control the engine.": "systemctl не зміг керувати рушієм.",
-  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Перезапустіть його, якщо він не відповідає або після помилки. Зупинка призупиняє всі торенти й звільняє пам’ять; під час наступного входу він запуститься знову."
+  "Paste link": "Вставити посилання",
+  "Add the magnet, .torrent link or .torrent file on the clipboard (Ctrl+V)": "Додати magnet, посилання на .torrent або файл .torrent з буфера обміну (Ctrl+V)",
+  "Open file": "Відкрити файл",
+  "Add .torrent files (A)": "Додати файли .torrent (A)",
+  "Stop everything and close: frees the memory; it starts again at your next login": "Зупинити все й закрити: звільняє пам’ять; запуститься під час наступного входу",
+  "Settings (,)": "Налаштування (,)",
+  "Stop everything and close": "Зупинити все й закрити",
+  "Restart it if it stops answering or after an error. Stopping everything pauses every torrent, closes Torrente and frees its memory; it starts again at your next login.": "Перезапустіть його, якщо він не відповідає або після помилки. Зупинка всього призупиняє торенти, закриває Torrente й звільняє пам’ять; під час наступного входу він запуститься знову.",
+  "systemctl could not restart the engine": "systemctl не зміг перезапустити рушій",
+  "systemctl could not stop the engine": "systemctl не зміг зупинити рушій",
+  "Copy a magnet, a .torrent link or a .torrent file first.": "Спершу скопіюйте magnet, посилання на .torrent або файл .torrent."
 }
