@@ -154,5 +154,10 @@
   "Unsorted": "Не впорядковані",
   "Waiting": "Очікують",
   "Waiting for peers": "Очікування пірів",
-  "Will install": "Буде встановлено"
+  "Will install": "Буде встановлено",
+  "Engine": "Рушій",
+  "Restart the engine": "Перезапустити рушій",
+  "Stop the engine": "Зупинити рушій",
+  "systemctl could not control the engine.": "systemctl не зміг керувати рушієм.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Перезапустіть його, якщо він не відповідає або після помилки. Зупинка призупиняє всі торенти й звільняє пам’ять; під час наступного входу він запуститься знову."
 }

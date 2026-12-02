@@ -104,6 +104,7 @@ Sheet {
                 checked: backend.autoTags
                 onToggled: backend.autoTags = checked
                 Keys.onUpPressed: foldersSwitch.forceActiveFocus()
+                Keys.onDownPressed: restartButton.forceActiveFocus()
             }
         }
 
@@ -116,5 +117,53 @@ Sheet {
             font.pixelSize: 12
             wrapMode: Text.WordWrap
         }
+
+        Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: theme.selected }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 6
+            Label {
+                textFormat: Text.PlainText
+                text: qsTr("Engine")
+                color: theme.dim
+                font.pixelSize: 12
+            }
+            Label {
+                textFormat: Text.PlainText
+                Layout.fillWidth: true
+                text: qsTr("Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.")
+                color: theme.dim
+                font.pixelSize: 12
+                wrapMode: Text.WordWrap
+            }
+            RowLayout {
+                Layout.topMargin: 4
+                spacing: 10
+                DialogButton {
+                    id: restartButton
+                    text: qsTr("Restart the engine")
+                    enabled: !backend.controllingEngine && !backend.startingEngine
+                    onClicked: backend.restartEngine()
+                    Keys.onUpPressed: tagsSwitch.forceActiveFocus()
+                    Keys.onRightPressed: stopButton.forceActiveFocus()
+                }
+                DialogButton {
+                    id: stopButton
+                    text: qsTr("Stop the engine")
+                    enabled: !backend.controllingEngine && !backend.startingEngine && backend.engineState === "ready"
+                    onClicked: backend.stopEngine()
+                    Keys.onUpPressed: tagsSwitch.forceActiveFocus()
+                    Keys.onLeftPressed: restartButton.forceActiveFocus()
+                }
+                BusyIndicator {
+                    visible: backend.controllingEngine
+                    running: visible
+                    Layout.preferredHeight: 24
+                    Layout.preferredWidth: 24
+                }
+            }
+        }
+
     }
 }

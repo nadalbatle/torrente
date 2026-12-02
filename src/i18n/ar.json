@@ -158,5 +158,10 @@
   "Unsorted": "غير مرتّبة",
   "Waiting": "في الانتظار",
   "Waiting for peers": "بانتظار النظراء",
-  "Will install": "سيُثبَّت"
+  "Will install": "سيُثبَّت",
+  "Engine": "المحرك",
+  "Restart the engine": "إعادة تشغيل المحرك",
+  "Stop the engine": "إيقاف المحرك",
+  "systemctl could not control the engine.": "تعذّر على systemctl التحكم في المحرك.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "أعد تشغيله إذا توقف عن الاستجابة أو بعد خطأ. إيقافه يوقف كل التورنتات مؤقتًا ويحرّر ذاكرته، ويعود للعمل عند تسجيل الدخول التالي."
 }

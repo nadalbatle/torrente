@@ -81,7 +81,7 @@ int main(int argc, char *argv[]) {
     font.setFamily(QStringLiteral("monospace"));
     app.setFont(font);
     app.setApplicationName("torrente");
-    app.setApplicationVersion("0.3.0");
+    app.setApplicationVersion("0.4.0");
     app.setDesktopFileName("torrente");
     app.setWindowIcon(QIcon::fromTheme("torrente"));
 

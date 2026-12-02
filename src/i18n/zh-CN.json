@@ -148,5 +148,10 @@
   "Unsorted": "未整理",
   "Waiting": "等待中",
   "Waiting for peers": "正在等待用户",
-  "Will install": "将安装"
+  "Will install": "将安装",
+  "Engine": "引擎",
+  "Restart the engine": "重启引擎",
+  "Stop the engine": "停止引擎",
+  "systemctl could not control the engine.": "systemctl 无法控制引擎。",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "引擎无响应或出错后可重启。停止会暂停所有种子并释放内存，下次登录时会重新启动。"
 }

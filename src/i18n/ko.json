@@ -148,5 +148,10 @@
   "Unsorted": "미정리",
   "Waiting": "대기 중",
   "Waiting for peers": "피어 기다리는 중",
-  "Will install": "설치 예정"
+  "Will install": "설치 예정",
+  "Engine": "엔진",
+  "Restart the engine": "엔진 다시 시작",
+  "Stop the engine": "엔진 중지",
+  "systemctl could not control the engine.": "systemctl이 엔진을 제어하지 못했습니다.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "응답하지 않거나 오류가 난 뒤에는 다시 시작하세요. 중지하면 모든 토렌트가 일시 중지되고 메모리가 해제되며, 다음 로그인 때 다시 시작됩니다."
 }

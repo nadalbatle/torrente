@@ -78,6 +78,21 @@ Backend::Backend(QbtClient *client, FilePicker *picker, QSettings *settings, QOb
         emit engineChanged();
     });
 
+    connect(&m_engineControl, &QProcess::finished, this, [this](int code, QProcess::ExitStatus status) {
+        if (code != 0 || status != QProcess::NormalExit) {
+            const QString detail = QString::fromUtf8(m_engineControl.readAllStandardError()).trimmed();
+            emit notify(detail.isEmpty() ? tr("systemctl could not control the engine.") : detail, true);
+        }
+        m_engineVerb.clear();
+        emit engineChanged();
+        sync();
+    });
+    connect(&m_engineControl, &QProcess::errorOccurred, this, [this](QProcess::ProcessError) {
+        m_engineVerb.clear();
+        emit notify(tr("systemctl could not control the engine."), true);
+        emit engineChanged();
+    });
+
     connect(m_picker, &FilePicker::torrentsSelected, this, [this](const QList<QUrl> &urls) {
         QStringList paths;
         for (const QUrl &url : urls)
@@ -160,10 +175,30 @@ void Backend::startEngine() {
     if (startingEngine())
         return;
     m_engineError.clear();
+    QProcess::execute(QStringLiteral("systemctl"),
+                      {QStringLiteral("--user"), QStringLiteral("reset-failed"), QStringLiteral("torrente-engine.service")});
     // The package ships the unit; enabling it also starts it at every login.
     m_engineStarter.start(QStringLiteral("systemctl"),
                           {QStringLiteral("--user"), QStringLiteral("enable"), QStringLiteral("--now"),
                            QStringLiteral("torrente-engine.service")});
+    emit engineChanged();
+}
+
+void Backend::stopEngine() { runEngineCommand(QStringLiteral("stop")); }
+
+void Backend::restartEngine() { runEngineCommand(QStringLiteral("restart")); }
+
+void Backend::runEngineCommand(const QString &verb) {
+    if (m_engineControl.state() != QProcess::NotRunning || startingEngine())
+        return;
+    m_engineVerb = verb;
+    // A unit that crashed several times in a row is left failed and refuses to
+    // start until reset; clear that first so restart always works.
+    QProcess::execute(QStringLiteral("systemctl"),
+                      {QStringLiteral("--user"), QStringLiteral("reset-failed"), QStringLiteral("torrente-engine.service")});
+    // Only stop, not disable: the engine still starts at the next login.
+    m_engineControl.start(QStringLiteral("systemctl"),
+                          {QStringLiteral("--user"), verb, QStringLiteral("torrente-engine.service")});
     emit engineChanged();
 }
 

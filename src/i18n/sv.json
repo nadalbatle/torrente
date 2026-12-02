@@ -150,5 +150,10 @@
   "Unsorted": "Osorterade",
   "Waiting": "Väntar",
   "Waiting for peers": "Väntar på jämlikar",
-  "Will install": "Installeras"
+  "Will install": "Installeras",
+  "Engine": "Motor",
+  "Restart the engine": "Starta om motorn",
+  "Stop the engine": "Stoppa motorn",
+  "systemctl could not control the engine.": "systemctl kunde inte styra motorn.",
+  "Restart it if it stops answering or after an error. Stopping it pauses every torrent and frees its memory; it starts again at your next login.": "Starta om den om den slutar svara eller efter ett fel. Att stoppa den pausar alla torrenter och frigör minnet; den startar igen vid nästa inloggning."
 }
